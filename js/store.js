@@ -263,7 +263,7 @@
   }
 
   function getNextOrderId() {
-    return ORD-${Date.now().toString().slice(-6)};
+    return "ORD-" + Date.now().toString().slice(-6);
   }
 
   global.RestaurantStore = {
