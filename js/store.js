@@ -262,13 +262,8 @@
     return state;
   }
 
-  function getNextOrderId(orders) {
-    let maxNum = 1000;
-    for (const o of orders || []) {
-      const m = String(o.id || "").match(/(\d+)$/);
-      if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
-    }
-    return `ORD-${maxNum + 1}`;
+  function getNextOrderId() {
+    return ORD-${Date.now().toString().slice(-6)};
   }
 
   global.RestaurantStore = {
