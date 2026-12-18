@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Dashboard • Restaurant QR Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header no-print">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div id="adminBrandLogo" class="brand-logo">SG</div>
+        <div class="brand-text">
+          <h1 id="adminBrandName" class="brand-name">Owner Portal</h1>
+          <div class="brand-meta">Manage Menu, Photos, QR Codes &amp; Customer Orders</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="pill-btn">👀 View Live Menu</a>
+        <button id="logoutBtn" class="pill-btn hidden" type="button">🔒 Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PIN Login Screen -->
+  <main id="pinGate" class="admin-shell" style="max-width:420px; padding-top:48px;">
+    <div class="panel-card" style="text-align:center;">
+      <div style="font-size:36px; margin-bottom:8px;">🔐</div>
+      <h2 style="margin:0 0 6px; font-size:20px;">Restaurant Owner Login</h2>
+      <p style="margin:0 0 16px; font-size:13px; color:var(--text-secondary);">
+        Enter your Owner PIN to view customer orders and edit your menu.<br />
+        <small>(Default demo PIN: <strong>1234</strong> — you can change it in Settings)</small>
+      </p>
+      <form id="pinForm" class="form-grid" style="text-align:left;">
+        <div>
+          <label class="field-label" for="pinInput">Owner PIN</label>
+          <input id="pinInput" class="input" type="password" inputmode="numeric" placeholder="Enter PIN (default 1234)" autocomplete="off" />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-secondary); cursor:pointer;">
+          <input id="rememberPinChk" type="checkbox" checked />
+          Keep me signed in on this browser
+        </label>
+        <button class="btn btn-primary btn-full" type="submit">Unlock Dashboard</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Main Dashboard -->
+  <main id="adminDashboard" class="admin-shell hidden">
+    <nav class="admin-tabs no-print" aria-label="Dashboard Sections">
+      <button class="admin-tab active" data-tab="orders" type="button">🧾 Orders &amp; Customers</button>
+      <button class="admin-tab" data-tab="menu" type="button">🍽️ Menu &amp; Photos</button>
+      <button class="admin-tab" data-tab="categories" type="button">📂 Categories</button>
+      <button class="admin-tab" data-tab="qr" type="button">📱 QR Code Studio</button>
+      <button class="admin-tab" data-tab="settings" type="button">⚙️ Restaurant &amp; Publish</button>
+    </nav>
+
+    <div id="tabContent"></div>
+  </main>
+
+  <!-- Dish Editor Modal -->
+  <div id="dishEditorModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="dishEditorTitle">
+      <div class="modal-header">
+        <h3 id="dishEditorTitle" class="modal-title">Add / Edit Food Item</h3>
+        <button id="closeDishEditor" class="close-x" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="dishEditorBody" class="modal-body"></div>
+      <div id="dishEditorFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Category Editor Modal -->
+  <div id="catEditorModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="catEditorTitle">
+      <div class="modal-header">
+        <h3 id="catEditorTitle" class="modal-title">Add / Edit Category</h3>
+        <button id="closeCatEditor" class="close-x" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="catEditorBody" class="modal-body"></div>
+      <div id="catEditorFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin-app.js"></script>
+</body>
+</html>

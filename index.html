@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Digital QR Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div id="brandLogo" class="brand-logo">SG</div>
+        <div class="brand-text">
+          <h1 id="brandName" class="brand-name">Spice Garden Kitchen</h1>
+          <div class="brand-meta">
+            <span id="openDot" class="status-dot"></span>
+            <span id="brandHours">Open • 7:00 AM – 11:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="tablePillBtn" class="pill-btn table-badge-pill hidden" type="button" title="Table Number">
+          🪑 <span id="tablePillText">Table 1</span>
+        </button>
+        <button id="trackOrderBtn" class="pill-btn hidden" type="button" title="View Last Order">
+          🧾 Order
+        </button>
+        <button id="infoBtn" class="pill-btn" type="button" title="Restaurant Info & QR">
+          ℹ️ Info
+        </button>
+        <a href="admin.html" class="pill-btn" title="Owner Dashboard">
+          ⚙️ Owner
+        </a>
+      </div>
+    </div>
+
+    <div class="search-bar-wrap">
+      <div class="search-input-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search dishes (e.g. dosa, biryani, burger, veg)..." autocomplete="off" />
+        <button id="clearSearchBtn" class="search-clear-btn hidden" type="button" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Carousel (Instalacarte style) -->
+  <nav class="category-strip-wrap" aria-label="Menu Categories">
+    <div id="categoryStrip" class="category-strip"></div>
+  </nav>
+
+  <!-- Dietary Filters -->
+  <section class="filters-bar-wrap" aria-label="Dietary Filters">
+    <div id="dietaryPills" class="dietary-pills">
+      <button class="filter-chip active" data-diet="all" type="button">All</button>
+      <button class="filter-chip" data-diet="veg" type="button">
+        <span class="diet-mark veg" aria-hidden="true"></span> Veg
+      </button>
+      <button class="filter-chip" data-diet="nonveg" type="button">
+        <span class="diet-mark nonveg" aria-hidden="true"></span> Non-Veg
+      </button>
+      <button class="filter-chip" data-diet="vegan" type="button">
+        <span class="diet-mark vegan" aria-hidden="true"></span> Vegan
+      </button>
+      <button class="filter-chip" data-diet="egg" type="button">
+        <span class="diet-mark egg" aria-hidden="true"></span> Egg
+      </button>
+      <button id="spicyFilterBtn" class="filter-chip" type="button">🌶️ Spicy</button>
+      <button id="favFilterBtn" class="filter-chip" type="button">❤️ Favourites</button>
+    </div>
+  </section>
+
+  <!-- Menu Grid -->
+  <main class="menu-container">
+    <div class="section-heading-row">
+      <div>
+        <h2 id="sectionTitle" class="section-title">All Dishes</h2>
+        <div id="sectionSubtitle" class="section-subtitle">Freshly prepared to order</div>
+      </div>
+      <div id="resultCount" class="section-subtitle"></div>
+    </div>
+
+    <div id="menuGrid" class="menu-grid"></div>
+
+    <div id="emptyMenuState" class="empty-state hidden">
+      <div class="emoji">🍽️</div>
+      <p><strong>No dishes match your filter.</strong></p>
+      <button id="resetFiltersBtn" class="btn btn-outline btn-sm" type="button">Show All Dishes</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <span id="footerAddress">124 Market Road, City Center</span>
+    <span>Scan QR to order • <a href="admin.html" style="text-decoration: underline; font-weight: 600;">Restaurant Owner Portal</a></span>
+  </footer>
+
+  <!-- Sticky Bottom Order Bar (Instalacarte signature) -->
+  <div class="order-bar-wrap">
+    <button id="openOrderBarBtn" class="order-bar" type="button">
+      <div class="order-bar-left">
+        <span class="order-bar-title">Order</span>
+        <span id="orderBarCount" class="order-count-pill hidden">0</span>
+      </div>
+      <div class="order-bar-right">
+        <span id="orderBarTotal">View Cart</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l2-5h14l2 5"></path>
+          <path d="M3 9v1a3 3 0 0 0 6 0V9"></path>
+          <path d="M9 9v1a3 3 0 0 0 6 0V9"></path>
+          <path d="M15 9v1a3 3 0 0 0 6 0V9"></path>
+          <path d="M5 12v8h14v-8"></path>
+        </svg>
+      </div>
+    </button>
+  </div>
+
+  <!-- Dish Detail Modal -->
+  <div id="dishModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+      <div class="modal-header">
+        <h3 id="dishModalTitle" class="modal-title">Dish Details</h3>
+        <button id="closeDishModal" class="close-x" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="dishModalBody" class="modal-body"></div>
+      <div id="dishModalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Order / Checkout Modal -->
+  <div id="orderModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+      <div class="modal-header">
+        <h3 id="orderModalTitle" class="modal-title">Your Order</h3>
+        <button id="closeOrderModal" class="close-x" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="orderModalBody" class="modal-body"></div>
+      <div id="orderModalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Restaurant Info Modal -->
+  <div id="infoModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+      <div class="modal-header">
+        <h3 id="infoModalTitle" class="modal-title">Restaurant Details</h3>
+        <button id="closeInfoModal" class="close-x" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="infoModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/qr.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/menu-app.js"></script>
+</body>
+</html>
