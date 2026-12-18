@@ -34,7 +34,7 @@
       deliveryFee: 30,
       isOpen: true,
       ownerPin: "54321",
-      cloudSyncUrl: ""
+      cloudSyncUrl: "https://nutan-restaurant-default-rtdb.asia-southeast1.firebasedatabase.app",
     },
     categories: [
       { id: "breakfast", name: "Breakfast", icon: "🍳", timing: "7:00 AM – 11:30 AM", order: 1 },
