@@ -33,7 +33,7 @@
       taxPercent: 5,
       deliveryFee: 30,
       isOpen: true,
-      ownerPin: "1234",
+      ownerPin: "54321",
       cloudSyncUrl: ""
     },
     categories: [
