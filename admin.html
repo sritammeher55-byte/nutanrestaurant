@@ -27,25 +27,28 @@
     </div>
   </header>
 
-  <!-- PIN Login Screen -->
+ <!-- Owner Login Screen -->
   <main id="pinGate" class="admin-shell" style="max-width:420px; padding-top:48px;">
     <div class="panel-card" style="text-align:center;">
       <div style="font-size:36px; margin-bottom:8px;">🔐</div>
       <h2 style="margin:0 0 6px; font-size:20px;">Restaurant Owner Login</h2>
       <p style="margin:0 0 16px; font-size:13px; color:var(--text-secondary);">
-        Enter your Owner PIN to view customer orders and edit your menu.<br />
-        <small>(Default demo PIN: <strong>1234</strong> — you can change it in Settings)</small>
+        Sign in with your owner email and password to view customer orders and edit your menu.
       </p>
       <form id="pinForm" class="form-grid" style="text-align:left;">
         <div>
-          <label class="field-label" for="pinInput">Owner PIN</label>
-          <input id="pinInput" class="input" type="password" inputmode="numeric" placeholder="Enter PIN (default 1234)" autocomplete="off" />
+          <label class="field-label" for="emailInput">Owner Email</label>
+          <input id="emailInput" class="input" type="email" placeholder="Enter your email" required autocomplete="email" />
+        </div>
+        <div>
+          <label class="field-label" for="pinInput">Password</label>
+          <input id="pinInput" class="input" type="password" placeholder="Enter your password" required autocomplete="current-password" />
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--text-secondary); cursor:pointer;">
           <input id="rememberPinChk" type="checkbox" checked />
           Keep me signed in on this browser
         </label>
-        <button class="btn btn-primary btn-full" type="submit">Unlock Dashboard</button>
+        <button class="btn btn-primary btn-full" type="submit">Sign In</button>
       </form>
     </div>
   </main>
@@ -88,7 +91,9 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  
   <script src="js/default-data.js"></script>
   <script src="js/qr.js"></script>
   <script src="js/store.js"></script>
