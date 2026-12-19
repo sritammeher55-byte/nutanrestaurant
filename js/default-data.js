@@ -33,7 +33,7 @@
       taxPercent: 5,
       deliveryFee: 30,
       isOpen: true,
-      ownerPin: "54321",
+      
       cloudSyncUrl: "https://nutan-restaurant-default-rtdb.asia-southeast1.firebasedatabase.app",
     },
     categories: [
