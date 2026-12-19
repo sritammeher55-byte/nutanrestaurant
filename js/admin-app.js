@@ -3,13 +3,13 @@
   const esc = Store.escapeHtml;
 
   const firebaseConfig = {
-    apiKey: "AIzaSyCzY4P17AtvgmQk7a-tdL5nfeyTH_hMdAA",
+    apiKey: "AIzaSyCzy4P17atVgmQk7a-tdL5nFeyTH_hMd1A",
     authDomain: "nutan-restaurant.firebaseapp.com",
     databaseURL: "https://nutan-restaurant-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "nutan-restaurant",
     storageBucket: "nutan-restaurant.firebasestorage.app",
     messagingSenderId: "621173108959",
-    appId: "1:621173108959:web:15fa895b9126d17b93bf6a"
+    appId: "1:621173108959:web:15fa895b9126d17e93b96a"
   };
 
   if (!firebase.apps.length) {
