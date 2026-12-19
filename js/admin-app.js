@@ -2,6 +2,21 @@
   const Store = window.RestaurantStore;
   const esc = Store.escapeHtml;
 
+  const firebaseConfig = {
+    apiKey: "AIzaSyCzY4P17AtvgmQk7a-tdL5nfeyTH_hMdAA",
+    authDomain: "nutan-restaurant.firebaseapp.com",
+    databaseURL: "https://nutan-restaurant-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "nutan-restaurant",
+    storageBucket: "nutan-restaurant.firebasestorage.app",
+    messagingSenderId: "621173108959",
+    appId: "1:621173108959:web:15fa895b9126d17b93bf6a"
+  };
+
+  if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+  }
+  const auth = firebase.auth();
+
   let state = Store.loadState();
 
   const defaultMenuUrl = (() => {
@@ -30,6 +45,7 @@
     logoutBtn: document.getElementById("logoutBtn"),
     pinGate: document.getElementById("pinGate"),
     pinForm: document.getElementById("pinForm"),
+    emailInput: document.getElementById("emailInput"),
     pinInput: document.getElementById("pinInput"),
     rememberPinChk: document.getElementById("rememberPinChk"),
     adminDashboard: document.getElementById("adminDashboard"),
@@ -83,13 +99,14 @@
     }
   }
 
-  function checkAuthAndRender() {
+  function checkAuthAndRender(user) {
     renderAdminHeader();
-    if (Store.isOwnerAuthenticated()) {
+    if (user) {
       els.pinGate.classList.add("hidden");
       els.adminDashboard.classList.remove("hidden");
       els.logoutBtn.classList.remove("hidden");
       renderActiveTab();
+      if (state.restaurant.cloudSyncUrl) syncCloudOrders(true);
     } else {
       els.pinGate.classList.remove("hidden");
       els.adminDashboard.classList.add("hidden");
@@ -97,24 +114,32 @@
     }
   }
 
-  els.pinForm.addEventListener("submit", (e) => {
+  auth.onAuthStateChanged((user) => {
+    checkAuthAndRender(user);
+  });
+
+  els.pinForm.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const entered = els.pinInput.value.trim();
-    const expected = String(state.restaurant.ownerPin || "1234").trim();
-    if (entered === expected) {
-      Store.setOwnerAuthenticated(els.rememberPinChk.checked);
+    const email = els.emailInput.value.trim();
+    const password = els.pinInput.value;
+    try {
+      const persistence = els.rememberPinChk.checked
+        ? firebase.auth.Auth.Persistence.LOCAL
+        : firebase.auth.Auth.Persistence.SESSION;
+      await auth.setPersistence(persistence);
+      await auth.signInWithEmailAndPassword(email, password);
       els.pinInput.value = "";
-      checkAuthAndRender();
-      if (state.restaurant.cloudSyncUrl) syncCloudOrders(true);
-    } else {
-      showToast("Incorrect PIN. Default is 1234.");
+      showToast("Signed in!");
+    } catch (err) {
+      showToast("Invalid email or password.");
       els.pinInput.focus();
     }
   });
 
-  els.logoutBtn.addEventListener("click", () => {
+  els.logoutBtn.addEventListener("click", async () => {
+    await auth.signOut();
     Store.clearOwnerAuth();
-    checkAuthAndRender();
+    showToast("Signed out.");
   });
 
   // Live cross-tab updates if customer places an order in another tab
@@ -1241,5 +1266,5 @@
     });
   });
 
-  checkAuthAndRender();
+ 
 })();
