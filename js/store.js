@@ -174,11 +174,22 @@
     return null;
   }
 
+  async function getAuthQuery() {
+    try {
+      if (global.firebase && global.firebase.auth && global.firebase.auth().currentUser) {
+        const token = await global.firebase.auth().currentUser.getIdToken();
+        return `?auth=${encodeURIComponent(token)}`;
+      }
+    } catch (_) {}
+    return "";
+  }
+
   async function pushOrderToCloud(order, cloudSyncUrl) {
     const base = normalizeCloudUrl(cloudSyncUrl);
     if (!base) return false;
     try {
-      const res = await fetch(`${base}/orders/${encodeURIComponent(order.id)}.json`, {
+      const authQ = await getAuthQuery();
+      const res = await fetch(`${base}/orders/${encodeURIComponent(order.id)}.json${authQ}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(order)
@@ -193,7 +204,8 @@
     const base = normalizeCloudUrl(cloudSyncUrl);
     if (!base) return null;
     try {
-      const res = await fetch(`${base}/orders.json`);
+      const authQ = await getAuthQuery();
+      const res = await fetch(`${base}/orders.json${authQ}`);
       if (!res.ok) return null;
       const data = await res.json();
       if (!data || typeof data !== "object") return [];
@@ -207,13 +219,14 @@
     const base = normalizeCloudUrl(state.restaurant && state.restaurant.cloudSyncUrl);
     if (!base) return false;
     try {
+      const authQ = await getAuthQuery();
       const payload = {
         restaurant: Object.assign({}, state.restaurant, { ownerPin: undefined }),
         categories: state.categories,
         items: state.items,
         updatedAt: new Date().toISOString()
       };
-      const res = await fetch(`${base}/menu.json`, {
+      const res = await fetch(`${base}/menu.json${authQ}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
@@ -223,7 +236,6 @@
       return false;
     }
   }
-
   async function fetchMenuFromCloud(cloudSyncUrl) {
     const base = normalizeCloudUrl(cloudSyncUrl);
     if (!base) return null;
